@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- TODO: Set the document title to the name of your application -->
+    <title>Sunnydale Sec. Admissions</title>
+    <meta name="description" content="Sunnydale Sec. Admissions">
+    <meta name="author" content="Lovable" />
+
+    <!-- TODO: Update og:title to match your application name -->
+    
+    
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/27cabd64-0190-4973-ba7e-bc01a9efafce/id-preview-4e726854--a9b8470d-7a1f-48aa-891b-bd71fc7fe224.lovable.app-1775234833155.png">
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@Lovable" />
+    <meta name="twitter:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/27cabd64-0190-4973-ba7e-bc01a9efafce/id-preview-4e726854--a9b8470d-7a1f-48aa-891b-bd71fc7fe224.lovable.app-1775234833155.png">
+    
+  
+  
+  
+  <meta property="og:title" content="Sunnydale Sec. Admissions">
+  <meta name="twitter:title" content="Sunnydale Sec. Admissions">
+  <meta property="og:description" content="Sunnydale Sec. Admissions">
+    <meta name="twitter:description" content="Sunnydale Sec. Admissions">
+
+    <script>
+  (function () {
+    var hash = location.hash || "";
+    var target = "https://admissions.sunnydalesecondary.co.za";
+    var isRecovery = /(?:^#|&)type=recovery(?:&|$)/.test(hash);
+    var isAuthError = /(?:^#|&)(error_code|error_description)=/.test(hash);
+
+    if (location.hostname.endsWith(".lovable.app")) {
+      location.replace(target + location.pathname + location.search + hash);
+      return;
+    }
+
+    try {
+      if (isRecovery) sessionStorage.setItem("sunnydale:password-recovery", "1");
+      else if (isAuthError) sessionStorage.removeItem("sunnydale:password-recovery");
+    } catch (e) {}
+
+    if ((isRecovery || isAuthError) && location.pathname !== "/admin/login") {
+      location.replace("/admin/login" + location.search + hash);
+    }
+  })();
+</script>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

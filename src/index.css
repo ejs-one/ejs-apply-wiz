@@ -1,0 +1,223 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Source+Sans+3:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 20% 97%;
+    --foreground: 40 10% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 40 10% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 40 10% 10%;
+
+    --primary: 43 80% 48%;
+    --primary-foreground: 0 0% 5%;
+
+    --secondary: 40 5% 12%;
+    --secondary-foreground: 40 20% 95%;
+
+    --muted: 40 15% 92%;
+    --muted-foreground: 40 5% 45%;
+
+    --accent: 43 60% 55%;
+    --accent-foreground: 0 0% 5%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 40 15% 85%;
+    --input: 40 15% 85%;
+    --ring: 43 80% 48%;
+
+    --radius: 0.5rem;
+
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Source Sans 3', sans-serif;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 40 5% 8%;
+    --foreground: 40 20% 95%;
+    --card: 40 5% 12%;
+    --card-foreground: 40 20% 95%;
+    --popover: 40 5% 12%;
+    --popover-foreground: 40 20% 95%;
+    --primary: 43 80% 48%;
+    --primary-foreground: 0 0% 5%;
+    --secondary: 40 5% 18%;
+    --secondary-foreground: 40 20% 95%;
+    --muted: 40 5% 18%;
+    --muted-foreground: 40 10% 55%;
+    --accent: 43 60% 55%;
+    --accent-foreground: 0 0% 5%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 40 5% 22%;
+    --input: 40 5% 22%;
+    --ring: 43 80% 48%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    /* Let the document own vertical scrolling on every device */
+    height: auto;
+  }
+  html,
+  body {
+    /* Prevent horizontal scroll / rubber-band lock on mobile */
+    max-width: 100%;
+    overflow-x: clip;
+    overflow-y: visible;
+    overscroll-behavior-y: auto;
+    touch-action: pan-y pinch-zoom;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    min-height: 100dvh;
+    /* Respect notches / home indicator so content is never trapped */
+    padding-bottom: env(safe-area-inset-bottom);
+    -webkit-overflow-scrolling: touch;
+  }
+  #root {
+    min-height: 100dvh;
+    width: 100%;
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+  /* Inner scroll areas: smooth momentum, don't hijack page scroll */
+  [class*="overflow-y-auto"],
+  [class*="overflow-auto"],
+  [data-radix-scroll-area-viewport] {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+  /* Avoid iOS zoom-on-focus for form controls */
+  @media (max-width: 640px) {
+    input,
+    select,
+    textarea,
+    button {
+      font-size: 16px;
+    }
+  }
+  /* Keep long words / refs from forcing horizontal scroll */
+  h1, h2, h3, h4, h5, h6, p, span, label, a {
+    overflow-wrap: break-word;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer utilities {
+  /* Bottom inset for bars pinned to the viewport edge (mobile navs, payment bars,
+     bottom sheets). Without it the iOS home indicator sits on top of the controls.
+     Uses max() so devices with no inset keep a 1rem bottom pad. Owns padding-bottom,
+     so pair it with separate horizontal and top padding utilities, not "p-*". */
+  .safe-area-bottom {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@layer components {
+  .step-indicator-active {
+    @apply bg-primary text-primary-foreground;
+  }
+  .step-indicator-completed {
+    @apply bg-secondary text-secondary-foreground;
+  }
+  .step-indicator-inactive {
+    @apply bg-muted text-muted-foreground;
+  }
+}
+
+/* Print preview for registration forms */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #reg-print-area,
+  #reg-print-area *,
+  #report-print-area,
+  #report-print-area * {
+    visibility: visible;
+  }
+  #reg-print-area,
+  #report-print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+  }
+  .print-hidden {
+    display: none !important;
+  }
+  .print-doc {
+    max-width: 100% !important;
+    margin: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 24px !important;
+  }
+  .report-head {
+    display: block !important;
+  }
+  .report-table,
+  .report-table tr {
+    page-break-inside: auto;
+    -webkit-print-color-adjust: exact;
+  }
+  .report-table thead {
+    display: table-header-group;
+  }
+  .report-table td,
+  .report-table th {
+    border-color: #000 !important;
+  }
+  .print-report-body {
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+}
+
+/* Master report: hide on-screen heading, show only when printing */
+.report-head {
+  display: none;
+}
+.report-table { border-collapse: collapse; }
+
